@@ -1,0 +1,17 @@
+﻿@*
+    Result Page
+*@
+@{
+    ViewData["Title"] = "Length";
+    ViewData["ActiveTab"] = "Length";
+    double fromAmount = ViewData["FromAmount"] as double? ?? 0;
+    double toAmount = ViewData["ToAmount"] as double? ?? 0;
+    string fromUnit = ViewData["FromUnit"] as string ?? "";
+    string toUnit = ViewData["ToUnit"] as string ?? "";
+}
+<div>Result of your calculation</div>
+<div>
+    @fromAmount @fromUnit = @toAmount @toUnit
+</div>
+<br/>
+<input type="button" value="Reset" class="btn btn-primary" onclick="location.href='@Url.Action("Index", "Length")'"/>

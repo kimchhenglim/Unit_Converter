@@ -1,0 +1,28 @@
+﻿
+@{
+    ViewData["Title"] = "Weight";
+    ViewData["ActiveTab"] = "Weight";
+}
+
+@model Unit_Converter.Models.WeightViewModel
+
+<form asp-controller="Weight" method="post" asp-action="result">
+    <div>Enter the length to convert</div>
+    <input type="text" asp-for="Amount" class="form-control" value="" />
+    <div>Unit to convert from</div>
+    <select asp-for="FromUnit" class="form-select">
+        @foreach (SelectListItem unit in Model.Units)
+        {
+            <option value="@unit.Value">@unit.Text</option>
+        })
+    </select>
+    <div>Unit to convert to</div>
+    <select asp-for="ToUnit" class="form-select">
+        @foreach (SelectListItem unit in Model.Units)
+        {
+            <option value="@unit.Value">@unit.Text</option>
+        })
+    </select>
+    <br />
+    <input type="submit" value="Convert" class="btn btn-primary" />
+</form>

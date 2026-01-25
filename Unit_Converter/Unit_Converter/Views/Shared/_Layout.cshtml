@@ -1,0 +1,46 @@
+﻿@{
+    string activeTab = ViewData["ActiveTab"] as string ?? "Length";
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Unit_Converter</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/Unit_Converter.styles.css" asp-append-version="true" />
+</head>
+<body>
+    <header class="container">
+        <h1>Unit Converter</h1>
+        <ul class="nav nav-tabs nav-fill custom-tabs">
+            <li class="nav-item">
+                <a class="nav-link @(activeTab == "Length" ? "active" : string.Empty)" asp-controller="Length" asp-action="Index">Length</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link @(activeTab == "Weight" ? "active" : string.Empty)" asp-controller="Weight" asp-action="Index">Weight</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link @(activeTab == "Temperature" ? "active" : string.Empty)" asp-controller="Temperature" asp-action="Index">Temperature</a>
+            </li>
+        </ul>
+    </header>
+    <div class="container">
+        <main role="main" class="pb-3">
+            <br/>
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="border-top footer text-muted">
+        <div class="container">
+            &copy; 2026 - Unit_Converter - By Kimchheng Lim
+        </div>
+    </footer>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
